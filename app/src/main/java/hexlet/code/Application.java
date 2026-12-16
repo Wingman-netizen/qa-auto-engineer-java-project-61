@@ -14,7 +14,7 @@ public class Application {
         System.out.println("5 - Progression");
         System.out.println("6 - Prime");
         System.out.println("0 - Exit");
-        System.out.print("Your choice?");
+        System.out.print("Your choice:");
         Scanner scanner = new Scanner(System.in);
         String input = scanner.next();
 
