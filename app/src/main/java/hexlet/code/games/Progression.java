@@ -29,7 +29,7 @@ public class Progression {
                 }
             }
             System.out.println();
-            System.out.print("Your answer:");
+            System.out.print("Your answer: ");
             Integer answerU = scanner.nextInt();
             if (answer == answerU) {
                 System.out.println("Correct!");
