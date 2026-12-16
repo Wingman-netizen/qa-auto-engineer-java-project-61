@@ -30,6 +30,7 @@ public class EvenOrNo {
                                 + "' is the wrong answer ;(. The correct answer was '"
                                 + answer
                                 + "'.");
+                System.out.println("Let's try again, " + userName);
                 return;
             }
         }

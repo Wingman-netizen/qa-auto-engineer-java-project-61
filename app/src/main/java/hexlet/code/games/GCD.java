@@ -12,7 +12,7 @@ public class GCD {
         while (total < 3) {
             int a = (int) (Math.random() * 10);
             int b = (int) (Math.random() * 10);
-            System.out.println("Question:" +" " + a + " " + b);
+            System.out.println("Question:" + " " + a + " " + b);
             var answer = 1;
             if (b == 0) {
                 answer = a;

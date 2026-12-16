@@ -1,8 +1,6 @@
 package hexlet.code;
 
-import hexlet.code.games.Calc;
-import hexlet.code.games.EvenOrNo;
-import hexlet.code.games.GCD;
+import hexlet.code.games.*;
 import java.util.Scanner;
 
 public class Application {
@@ -13,9 +11,10 @@ public class Application {
         System.out.println("2 - Even");
         System.out.println("3 - Calc");
         System.out.println("4 - GCD");
-        //System.out.println("5 - Progression");
-        //System.out.println("6 - Prime");
+        System.out.println("5 - Progression");
+        System.out.println("6 - Prime");
         System.out.println("0 - Exit");
+        System.out.print("Your choice?");
         Scanner scanner = new Scanner(System.in);
         String input = scanner.next();
 
@@ -24,8 +23,8 @@ public class Application {
             case "2" -> EvenOrNo.Even();
             case "3" -> Calc.calculator();
             case "4" -> GCD.GD();
-            //case "5" ->;
-            //case "6" ->;
+            case "5" -> Progression.prog();
+            case "6" -> Prime.isPrime();
             default -> {
                 return;
             }
