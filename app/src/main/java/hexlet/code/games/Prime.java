@@ -28,8 +28,8 @@ public class Prime {
                 System.out.println("Let's try again, " + userName + "!");
                 return;
             }
-            System.out.println("Congratulations, " + userName + "!");
         }
+        System.out.println("Congratulations, " + userName + "!");
     }
 
     public static String pri(int num) {
