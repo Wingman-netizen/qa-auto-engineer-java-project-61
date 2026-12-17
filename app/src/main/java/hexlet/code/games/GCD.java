@@ -18,9 +18,9 @@ public class GCD {
                 answer = a;
             }
             while (b != 0) {
-                var peremen = b;
+                var peremen = a;
                 a = b;
-                b = a % peremen;
+                b = peremen % b;
             }
             answer = a;
             System.out.print("Your answer:");
