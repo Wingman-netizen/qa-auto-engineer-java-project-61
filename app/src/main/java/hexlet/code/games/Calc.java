@@ -10,6 +10,7 @@ public class Calc {
         var total = 0;
         String[] operations = {"+", "-", "*"};
         var result = 0;
+        System.out.println("What is the result of the expression?");
         while (total < 3) {
             int num = (int) (Math.random() * 100);
             int num2 = (int) (Math.random() * 100);
