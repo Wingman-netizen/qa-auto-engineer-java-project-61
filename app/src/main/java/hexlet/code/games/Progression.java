@@ -1,6 +1,8 @@
 package hexlet.code.games;
 
 import hexlet.code.Cli;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Scanner;
 
 public class Progression {
@@ -18,17 +20,13 @@ public class Progression {
             for (var i = 0; i < length; i++) {
                 progresion[i] = num + step * i;
             }
-            var answer = 0;
-            System.out.print("Question: ");
-            for (var i = 0; i < 10; i++) {
-                if (i == unown) {
-                    System.out.print(".. ");
-                    answer = progresion[i];
-                } else {
-                    System.out.print(progresion[i] + " ");
-                }
+            int answer = progresion[unown];
+
+            List<String> parts = new ArrayList<>();
+            for (int i = 0; i < progresion.length; i++) {
+                parts.add(i == unown ? ".." : String.valueOf(progresion[i]));
             }
-            System.out.println();
+            System.out.println("Question: " + String.join(" ", parts));
             System.out.print("Your answer: ");
             Integer answerU = scanner.nextInt();
             if (answer == answerU) {
