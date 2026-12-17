@@ -12,7 +12,7 @@ public class EvenOrNo {
         while (total < 3) {
             int num = (int) (Math.random() * 100);
             System.out.println("Question:" + num);
-            System.out.print("Your answer:");
+            System.out.print("Your answer: ");
             String answerU = scanner.next();
             var answer = "";
             if (num % 2 == 1) {

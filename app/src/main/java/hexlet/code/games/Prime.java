@@ -13,7 +13,7 @@ public class Prime {
             var num = (int) (Math.random() * 100);
             System.out.println("Question: " + num);
             var answer = pri(num);
-            System.out.print("Your answer:");
+            System.out.print("Your answer: ");
             String answerU = scanner.next();
             if (answerU.equals(answer)) {
                 System.out.println("Correct!");

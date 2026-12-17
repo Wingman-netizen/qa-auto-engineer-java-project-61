@@ -21,7 +21,7 @@ public class Calc {
                 case "-" -> result = num - num2;
                 case "*" -> result = num * num2;
             }
-            System.out.print("Your answer:");
+            System.out.print("Your answer: ");
             Integer answerU = scanner.nextInt();
             if (result == answerU) {
                 System.out.println("Correct!");
@@ -31,7 +31,7 @@ public class Calc {
                         "'"
                                 + answerU
                                 + "'"
-                                + "is the wrong answer ;(. The correct answer was "
+                                + " is the wrong answer ;(. The correct answer was "
                                 + "'"
                                 + result
                                 + "'.");

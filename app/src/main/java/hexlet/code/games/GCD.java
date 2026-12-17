@@ -23,7 +23,7 @@ public class GCD {
                 b = peremen % b;
             }
             answer = a;
-            System.out.print("Your answer:");
+            System.out.print("Your answer: ");
             Integer answerU = scanner.nextInt();
             if (a == answerU) {
                 System.out.println("Correct!");
@@ -33,7 +33,7 @@ public class GCD {
                         "'"
                                 + answerU
                                 + "'"
-                                + "is the wrong answer ;(. The correct answer was "
+                                + " is the wrong answer ;(. The correct answer was "
                                 + "'"
                                 + a
                                 + "'.");

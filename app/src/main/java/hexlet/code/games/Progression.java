@@ -37,7 +37,7 @@ public class Progression {
                         "'"
                                 + answerU
                                 + "'"
-                                + "is the wrong answer ;(. The correct answer was "
+                                + " is the wrong answer ;(. The correct answer was "
                                 + "'"
                                 + answer
                                 + "'.");
