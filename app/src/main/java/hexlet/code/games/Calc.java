@@ -15,7 +15,7 @@ public class Calc {
             int num2 = (int) (Math.random() * 10);
             int sign = (int) (Math.random() * operations.length);
             var op = operations[sign];
-            System.out.println(num + " " + op + " " + num2);
+            System.out.println("Question: " + num + " " + op + " " + num2);
             switch (op) {
                 case "+" -> result = num + num2;
                 case "-" -> result = num - num2;
