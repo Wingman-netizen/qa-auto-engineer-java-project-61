@@ -7,9 +7,9 @@ public class Progression {
     public static void prog() {
         var userName = Cli.greed();
         System.out.println("What number is missing in the progression?");
-        Scanner scanner = new Scanner(System.in);
         var total = 0;
         var length = 10;
+        Scanner scanner = new Scanner(System.in);
         while (total < 3) {
             var num = (int) (Math.random() * 10) + 1;
             var step = (int) (Math.random() * 10) + 1;
