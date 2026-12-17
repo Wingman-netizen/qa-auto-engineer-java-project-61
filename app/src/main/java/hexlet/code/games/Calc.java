@@ -11,8 +11,8 @@ public class Calc {
         String[] operations = {"+", "-", "*"};
         var result = 0;
         while (total < 3) {
-            int num = (int) (Math.random() * 10);
-            int num2 = (int) (Math.random() * 10);
+            int num = (int) (Math.random() * 100);
+            int num2 = (int) (Math.random() * 100);
             int sign = (int) (Math.random() * operations.length);
             var op = operations[sign];
             System.out.println("Question: " + num + " " + op + " " + num2);
