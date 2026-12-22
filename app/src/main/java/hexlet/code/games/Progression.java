@@ -1,50 +1,28 @@
 package hexlet.code.games;
 
-import hexlet.code.Cli;
+import hexlet.code.Game;
+import hexlet.code.Round;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Scanner;
 
-public class Progression {
-    public static void prog() {
-        var userName = Cli.greed();
-        System.out.println("What number is missing in the progression?");
-        var total = 0;
+public class Progression implements Game {
+    public Round getRound() {
         var length = 10;
-        Scanner scanner = new Scanner(System.in);
-        while (total < 3) {
-            var num = (int) (Math.random() * 10) + 1;
-            var step = (int) (Math.random() * 10) + 1;
-            var unown = (int) (Math.random() * length);
-            int[] progresion = new int[10];
-            for (var i = 0; i < length; i++) {
-                progresion[i] = num + step * i;
-            }
-            int answer = progresion[unown];
-
-            List<String> parts = new ArrayList<>();
-            for (int i = 0; i < progresion.length; i++) {
-                parts.add(i == unown ? ".." : String.valueOf(progresion[i]));
-            }
-            System.out.println("Question: " + String.join(" ", parts));
-            System.out.print("Your answer: ");
-            Integer answerU = scanner.nextInt();
-            if (answer == answerU) {
-                System.out.println("Correct!");
-                total += 1;
-            } else {
-                System.out.println(
-                        "'"
-                                + answerU
-                                + "'"
-                                + " is the wrong answer ;(. The correct answer was "
-                                + "'"
-                                + answer
-                                + "'.");
-                System.out.println("Let's try again, " + userName + "!");
-                return;
-            }
+        int num = (int) (Math.random() * 100);
+        var step = (int) (Math.random() * 10) + 1;
+        var unown = (int) (Math.random() * length);
+        int[] progresion = new int[10];
+        for (var i = 0; i < length; i++) {
+            progresion[i] = num + step * i;
         }
-        System.out.println("Congratulations, " + userName + "!");
+        int answer = progresion[unown];
+
+        List<String> questionStr = new ArrayList<>();
+        for (int i = 0; i < progresion.length; i++) {
+            questionStr.add(i == unown ? ".." : String.valueOf(progresion[i]));
+        }
+        var question = String.join(" ", questionStr);
+
+        return new Round(question, String.valueOf(answer));
     }
 }

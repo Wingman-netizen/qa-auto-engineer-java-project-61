@@ -20,11 +20,19 @@ public class Application {
 
         switch (input) {
             case "1" -> Cli.greed();
-            case "2" -> EvenOrNo.Even();
-            case "3" -> Calc.calculator();
-            case "4" -> GCD.GD();
-            case "5" -> Progression.prog();
-            case "6" -> Prime.isPrime();
+            case "2" ->
+                    Engine.game(
+                            "Answer 'yes' if the number is even, otherwise answer 'no'.",
+                            new EvenOrNo());
+            case "3" -> Engine.game("What is the result of the expression?", new Calc());
+            case "4" ->
+                    Engine.game("Find the greatest common divisor of given numbers.", new GCD());
+            case "5" ->
+                    Engine.game("What number is missing in the progression?", new Progression());
+            case "6" ->
+                    Engine.game(
+                            "Answer 'yes' if given number is prime. Otherwise answer 'no'.",
+                            new Prime());
             default -> {
                 return;
             }

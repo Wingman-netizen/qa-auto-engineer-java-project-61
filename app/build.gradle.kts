@@ -1,5 +1,4 @@
 plugins {
-	java
 	id("com.github.ben-manes.versions") version "0.51.0"
 	id("com.diffplug.spotless") version "8.2.1"
 	application
@@ -17,9 +16,7 @@ repositories {
 }
 
 dependencies {
-	testImplementation(platform("org.junit:junit-bom:6.0.0"))
-	testImplementation("org.junit.jupiter:junit-jupiter")
-	testRuntimeOnly("org.junit.platform:junit-platform-launcher")
+
 }
 
 tasks.named<JavaExec>("run") {
@@ -27,7 +24,7 @@ tasks.named<JavaExec>("run") {
 }
 
 tasks.test {
-	useJUnitPlatform()
+
 }
 spotless {
 	format("misc") {
