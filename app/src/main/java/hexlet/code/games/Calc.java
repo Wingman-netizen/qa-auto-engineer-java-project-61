@@ -1,25 +1,31 @@
 package hexlet.code.games;
 
-import hexlet.code.Game;
-import hexlet.code.Round;
+import hexlet.code.Engine;
+import hexlet.code.RandomNum;
 
-public class Calc implements Game {
-    public Round getRound() {
+public class Calc {
+    private static int max_rounds = 3;
+
+    public static void startCalc() {
         String[] operations = {"+", "-", "*"};
-        int num = (int) (Math.random() * 100);
-        int num2 = (int) (Math.random() * 100);
-        int sign = (int) (Math.random() * operations.length);
-        var op = operations[sign];
-        var answer = 0;
-        if (op.equals("+")) {
-            answer = num + num2;
-        } else if (op.equals("-")) {
-            answer = num - num2;
-        } else {
-            answer = num * num2;
-        }
-        var question = num + " " + op + " " + num2;
+        var wellcomeMessage = "What is the result of the expression?";
 
-        return new Round(question, String.valueOf(answer));
+        var data = new String[max_rounds][2];
+
+        for (var i = 0; i < max_rounds; i++) {
+            var num = RandomNum.getNumbers(1, 20);
+            var num2 = RandomNum.getNumbers(1, 20);
+            var op = operations[RandomNum.getNumbers(0, 2)];
+
+            data[i][0] = num + " " + op + " " + num2;
+            if (op.equals("+")) {
+                data[i][1] = String.valueOf(num + num2);
+            } else if (op.equals("-")) {
+                data[i][1] = String.valueOf(num - num2);
+            } else {
+                data[i][1] = String.valueOf(num * num2);
+            }
+        }
+        Engine.game(wellcomeMessage, data);
     }
 }

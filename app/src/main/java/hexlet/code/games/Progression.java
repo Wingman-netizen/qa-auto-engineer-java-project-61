@@ -1,28 +1,29 @@
 package hexlet.code.games;
 
-import hexlet.code.Game;
-import hexlet.code.Round;
-import java.util.ArrayList;
-import java.util.List;
+import hexlet.code.Engine;
+import hexlet.code.RandomNum;
 
-public class Progression implements Game {
-    public Round getRound() {
-        var length = 10;
-        int num = (int) (Math.random() * 100);
-        var step = (int) (Math.random() * 10) + 1;
-        var unown = (int) (Math.random() * length);
-        int[] progresion = new int[10];
-        for (var i = 0; i < length; i++) {
-            progresion[i] = num + step * i;
+public class Progression {
+    private static int max_round = 3;
+
+    public static void startProg() {
+        var massage = "What number is missing in the progression?";
+        var data = new String[max_round][2];
+        var numbersOfPr = 10;
+
+        for (var i = 0; i < max_round; i++) {
+            var num = RandomNum.getNumbers(0, 100);
+            var step = RandomNum.getNumbers(0, 10);
+            var numberMiss = RandomNum.getNumbers(0, 10);
+            for (var j = 0; j < numbersOfPr; j++) {
+                if (j != numberMiss) {
+                    data[i][0] = String.join(" ", String.valueOf(num + step * j));
+                } else {
+                    data[i][0] = String.join(" ", "..");
+                    data[i][1] = String.valueOf(num + step * j);
+                }
+            }
         }
-        int answer = progresion[unown];
-
-        List<String> questionStr = new ArrayList<>();
-        for (int i = 0; i < progresion.length; i++) {
-            questionStr.add(i == unown ? ".." : String.valueOf(progresion[i]));
-        }
-        var question = String.join(" ", questionStr);
-
-        return new Round(question, String.valueOf(answer));
+        Engine.game(massage, data);
     }
 }

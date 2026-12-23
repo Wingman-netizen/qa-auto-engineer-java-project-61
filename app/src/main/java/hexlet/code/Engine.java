@@ -3,8 +3,11 @@ package hexlet.code;
 import java.util.Scanner;
 
 public class Engine {
-    public static void game(String wellcomeMessage, Game game) {
+    private static final int max_rounds = 3;
+
+    public static void game(String wellcomeMessage, String[][] answers) {
         try (Scanner scanner = new Scanner(System.in)) {
+
             System.out.println("Welcome to the Brain Games!");
             System.out.print("May I have your name? ");
             String userName = scanner.next();
@@ -13,13 +16,16 @@ public class Engine {
             System.out.println(wellcomeMessage);
             var correct = 0;
 
-            while (correct < 3) {
-                Round round = game.getRound();
-                System.out.println("Question: " + round.question());
+            for (var i = 0; i < max_rounds; i++) {
+
+                String question = answers[i][0];
+                String answer = answers[i][1];
+
+                System.out.println("Question: " + question);
                 System.out.print("Your answer: ");
                 String answerU = scanner.next();
 
-                if (answerU.equals(round.answer())) {
+                if (answerU.equals(answer)) {
                     correct += 1;
                     System.out.println("Correct!");
                 } else {
@@ -29,7 +35,7 @@ public class Engine {
                                     + "'"
                                     + " is the wrong answer ;(. The correct answer was "
                                     + "'"
-                                    + round.answer()
+                                    + answer
                                     + "'.");
                     System.out.println("Let's try again, " + userName + "!");
                     return;

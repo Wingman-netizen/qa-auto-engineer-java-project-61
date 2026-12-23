@@ -23,9 +23,6 @@ tasks.named<JavaExec>("run") {
 	standardInput = System.`in`
 }
 
-tasks.test {
-
-}
 spotless {
 	format("misc") {
 		target("*.gradle", "*.gradle.kts", ".gitattributes", ".gitignore")

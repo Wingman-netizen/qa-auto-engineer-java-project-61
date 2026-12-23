@@ -5,7 +5,6 @@ import java.util.Scanner;
 
 public class Application {
     public static void main(String[] args) {
-        System.out.println("Welcome to the Brain Games!");
         System.out.println("Please enter the game number and press Enter.");
         System.out.println("1 - Greet");
         System.out.println("2 - Even");
@@ -20,22 +19,15 @@ public class Application {
 
         switch (input) {
             case "1" -> Cli.greed();
-            case "2" ->
-                    Engine.game(
-                            "Answer 'yes' if the number is even, otherwise answer 'no'.",
-                            new EvenOrNo());
-            case "3" -> Engine.game("What is the result of the expression?", new Calc());
-            case "4" ->
-                    Engine.game("Find the greatest common divisor of given numbers.", new GCD());
-            case "5" ->
-                    Engine.game("What number is missing in the progression?", new Progression());
-            case "6" ->
-                    Engine.game(
-                            "Answer 'yes' if given number is prime. Otherwise answer 'no'.",
-                            new Prime());
+            case "2" -> EvenOrNo.startEvenGame();
+            case "3" -> Calc.startCalc();
+            case "4" -> GCD.startGCD();
+            case "5" -> Progression.startProg();
+            case "6" -> Prime.startPrime();
             default -> {
                 return;
             }
         }
+        scanner.close();
     }
 }
