@@ -13,16 +13,19 @@ public class Progression {
 
         for (var i = 0; i < max_round; i++) {
             var num = RandomNum.getNumbers(0, 100);
-            var step = RandomNum.getNumbers(0, 10);
-            var numberMiss = RandomNum.getNumbers(0, 10);
+            var step = RandomNum.getNumbers(1, 10);
+            var numberMiss = RandomNum.getNumbers(0, 9);
+            var temp = "";
             for (var j = 0; j < numbersOfPr; j++) {
                 if (j != numberMiss) {
-                    data[i][0] = String.join(" ", String.valueOf(num + step * j));
+                    temp = temp + (num + step * j) + " ";
                 } else {
-                    data[i][0] = String.join(" ", "..");
+                    temp = temp + ".." + " ";
                     data[i][1] = String.valueOf(num + step * j);
                 }
             }
+            data[i][0] = temp;
+
         }
         Engine.game(massage, data);
     }
